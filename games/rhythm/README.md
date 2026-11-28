@@ -1,13 +1,24 @@
 # Pulsefall
 
 A standalone four-lane, vertical-scrolling rhythm game for the M-VAVE FM-1.
-Includes **Neon Current**, an original 128 BPM electro track with a four-beat
-count-in and 32 bars of music. Normal and Hard charts include taps and, on
+Includes four original tracks, each with a four-beat count-in and 32 bars of
+music. Normal and Hard charts include taps and, on
 Hard, simultaneous chords. No computer or music download is needed to play.
 
 Inspired by [RhythmStrike](https://store.steampowered.com/app/3803270/RhythmStrike/).
 Music, charts and game artwork here are original; no assets from that game
 are included. Pulsefall and Invaders install as separate firmware images.
+
+| Track | BPM | Approximate length including count-in and ending |
+| --- | --- | --- |
+| Neon Current | 128 | 63 seconds |
+| Midnight Circuit | 112 | 72 seconds |
+| Glass Runner | 144 | 56 seconds |
+| Solar Drive | 160 | 51 seconds |
+
+Each has its own melody, arrangement and lane patterns. Use FX/SEQ on the
+menu to select a track. On results, SEQ starts the next track; PLAY retries.
+Next wraps from Solar Drive to Neon Current.
 
 ## Controls
 
@@ -19,6 +30,8 @@ Tap notes when they reach the coloured line near the bottom of each lane.
 | PLAY | Start, pause/resume, retry from results |
 | REC | Restart with a new count-in |
 | HOME | Return to menu |
+| FX / SEQ on menu | Previous / next track |
+| SEQ on results | Start next track with a fresh count-in |
 | OCT - / + on menu | Switch Normal / Hard |
 | K1 on menu or pause | Timing offset, -150 to +150 ms in 5 ms steps |
 | MASTER knob | Volume; fully down mutes |
@@ -31,13 +44,13 @@ Perfect is within approximately 45 ms, Great within 90 ms and Good within
 140 ms. Extra lane presses during the song break the combo and cost points.
 Count-in practice taps are free. There is no mid-song failure: finish to see
 accuracy, rank, judgement counts, maximum combo and score. Best score lasts
-until power-off, across both difficulties. Positive timing offset compensates
+until power-off, separately for each track and difficulty. Positive timing offset compensates
 for consistently late taps; start at zero.
 
 ## Timing and audio
 
 The 44.1 kHz audio sample counter is the song clock. Sound and chart timestamps
-use the same exact rational 128 BPM grid. Display updates do not advance time.
+use the same exact rational grid at the selected track's BPM. Display updates do not advance time.
 Pause freezes the clock and fades audio; retry resets chart and song together.
 Music uses locally synthesized drums, bass, lead and arpeggios, with judgement
 sounds. LCD transfers reuse the existing 16-row DMA compositor; input continues
@@ -61,7 +74,8 @@ to reuse an existing installation. Download links are in UPSTREAM_README.md.
 - Memory checks: build/dx7/firmware-report.json and package-report.json
 
 Open the simulator directly in a browser. D F J K are lanes; Enter starts or
-pauses, R retries, Esc opens the menu and arrow keys change difficulty. Sound
+pauses, R retries, Esc opens the menu, up/down change difficulty and left/right
+select tracks (right also advances from results). Sound
 starts after your first interaction. This HTML has no USB access and does not
 install firmware.
 
@@ -71,8 +85,8 @@ After the web build, use your WASI compiler to build and run the C tests:
 
 ```powershell
 $cc = "$env:FM1_WASI_SDK/bin/clang.exe"
-& $cc -std=c11 -Wall -Wextra -Werror -I app app/rhythm.c tests/rhythm_test.c -o build/rhythm-test.wasm
-& $cc -DFM1_HOST_TEST -std=c11 -Wall -Wextra -Werror -I app -I sdk/include app/rhythm_audio.c tests/rhythm_audio_test.c -o build/rhythm-audio-test.wasm
+& $cc -DFM1_HOST_TEST -std=c11 -Wall -Wextra -Werror -I app -I sdk/include app/rhythm.c app/rhythm_songs.c tests/rhythm_test.c -o build/rhythm-test.wasm
+& $cc -DFM1_HOST_TEST -std=c11 -Wall -Wextra -Werror -I app -I sdk/include app/rhythm_audio.c app/rhythm_songs.c tests/rhythm_audio_test.c -o build/rhythm-audio-test.wasm
 node tests/run-unit-tests.cjs
 node tests/rhythm_simulator_test.cjs
 ```
@@ -82,9 +96,10 @@ build/tools/wasi-sdk-27.0-x86_64-windows.
 
 Tests cover scoring-window boundaries, chords, calibration, stray taps,
 double-hit prevention, misses, results/retry; sample-clock pause/resume/reset;
-full-track non-clipping stereo audio and end silence; and complete Normal/Hard
+four distinct full-track non-clipping stereo outputs and end silence; and complete Normal/Hard
 autoplay through the SDK simulator with perfect results, held/unused-key
-checks and unchanged simulated flash.
+checks and unchanged simulated flash. All eight charts are exercised, along
+with selection/wraparound, retry/next reset and per-track best-score isolation.
 
 ## Installation status
 
@@ -92,9 +107,9 @@ Installed on the connected FM-1 on 2026-11-29 NZ time, replacing Invaders.
 Vendor update completed and verified the build after reboot. An independent
 reconnect also confirmed identity FM-1_8000014 and the expected build hash:
 
-- Build: f1f7efafcf7f8742ffd64beb355c027c1871c62d92e3522b01ad3c2106816c94
-- Package SHA-256: a3806bc3ab29d820faaa2f34ddc82605aab883cdc3c735bed99caeb798c20d36
-- App image: 433324 bytes; fixed flash layout and SRAM/BLE/USB checks passed.
+- Build: ef87032857ec93d3d3b171ccae24c55c149e18a41f55267eff6d4fff91742d4a
+- Package SHA-256: e0a7d161af76a3ee49159f8d70a12373e683efe20ada88a6601cc2805ff4f68e
+- App image: 434648 bytes; fixed flash layout and SRAM/BLE/USB checks passed.
 
 Physical listening, visual latency and gameplay feel still need user feedback.
 Builds do not flash automatically. The separate Windows installer is:

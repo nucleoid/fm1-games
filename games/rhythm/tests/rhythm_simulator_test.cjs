@@ -3,8 +3,8 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const moduleBytes=new WebAssembly.Module(fs.readFileSync('build/web/simulator.wasm'));
 const keys=[0,2,24,26];
 function boot(){const s=new WebAssembly.Instance(moduleBytes).exports;s._initialize();s.sim_boot(3);return s}
-const names=['mode','hard','score','best','combo','max_combo','perfect','great','good','miss','stray','total','judgement','last_lane','feedback_until','position','offset'];
-function state(s){const a=new Int32Array(s.memory.buffer,s.rh_state(),17);return Object.fromEntries(names.map((n,i)=>[n,a[i]]))}
+const names=['mode','hard','score','best','combo','max_combo','perfect','great','good','miss','stray','total','judgement','last_lane','feedback_until','position','offset','song'];
+function state(s){const a=new Int32Array(s.memory.buffer,s.rh_state(),18);return Object.fromEntries(names.map((n,i)=>[n,a[i]]))}
 function advance(s,n){let audible=false;for(let i=0;i<n;i++){const p=s.sim_render();audible ||= new Float32Array(s.memory.buffer,p,256).some(v=>v!==0)}return audible}
 function button(s,k){s.sim_control(0,k,1);advance(s,4);s.sim_control(0,k,0)}
 const s=boot();advance(s,30);
@@ -30,8 +30,8 @@ while(wrongKey.rh_clock()<wrongKey.rh_due(0))wrongKey.sim_render();
 for(let key=0;key<27;key++)if(!keys.includes(key))wrongKey.sim_control(1,key,1);
 assert.equal(state(wrongKey).perfect,0,'Only the lit lane keys judge notes');
 assert.equal(state(wrongKey).stray,0);
-for(const hard of [0,1]){
-  const t=boot();if(hard)button(t,1);button(t,12);
+for(let song=0;song<4;song++)for(const hard of [0,1]){
+  const t=boot();for(let i=0;i<song;i++)button(t,11);assert.equal(state(t).song,song);if(hard)button(t,1);button(t,12);
   const flash=Buffer.from(new Uint8Array(t.memory.buffer,t.sim_flash(),536576));
   let step=0, blocks=0;
   while(state(t).mode!==3){
@@ -44,11 +44,20 @@ for(const hard of [0,1]){
       for(let lane=0;lane<4;lane++)if(mask&(1<<lane))t.sim_control(1,keys[lane],0);
       step++;
     }
-    assert(at<=2817600,'Song clock must be bounded');
+    assert(at<=3500000,'Song clock must be bounded');
   }
   const g=state(t);assert.equal(g.perfect,g.total);assert.equal(g.miss,0);assert.equal(g.stray,0);
   assert.equal(g.score,g.total*1000);assert.equal(g.max_combo,g.total);
   assert.deepEqual(Buffer.from(new Uint8Array(t.memory.buffer,t.sim_flash(),536576)),flash);
   advance(t,30);fs.writeFileSync('build/pulsefall-results.rgb565',Buffer.from(new Uint8Array(t.memory.buffer,t.sim_pixels(),115200)));
+  if(!song&&!hard){
+    button(t,12);assert.equal(state(t).song,song);assert.equal(state(t).best,g.score);assert.equal(state(t).score,0);
+    for(let n=0;state(t).mode!==3;n++){assert(n<30000);t.sim_render()}
+  }
+  button(t,11);assert.equal(state(t).song,(song+1)%4);assert.equal(state(t).mode,1);assert.equal(state(t).score,0);assert(t.rh_clock()<2000);
+  button(t,8);assert.equal(state(t).song,(song+1)%4);assert.equal(state(t).best,0);
+  button(t,2);assert.equal(state(t).song,song);assert.equal(state(t).best,g.score);
+  button(t,12);assert.equal(state(t).song,song);assert.equal(state(t).score,0);assert(t.rh_clock()<2000);
+  console.log('PASS song',song+1,hard?'Hard':'Normal');
 }
 console.log('PASS: SDK title, audio, pause/resume/retry/home, Normal+Hard perfect full-song autoplay, chords, no flash writes');

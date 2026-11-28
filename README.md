@@ -11,9 +11,17 @@ and documentation. Games currently install as separate firmware images.
 
 ## Pulsefall
 
-The current playable version includes **Neon Current**, an original 128 BPM
-electro track, with a four-beat count-in and 32 bars of music. Both Normal and
-Hard charts are available. It runs on the FM-1 itself, with synthesized music
+The current playable version includes four original tracks, each with a
+four-beat count-in, 32 bars of music, and Normal and Hard charts:
+
+| Track | Tempo | Style |
+| --- | --- | --- |
+| Neon Current | 128 BPM | Electro pulse |
+| Midnight Circuit | 112 BPM | Laid-back, syncopated groove |
+| Glass Runner | 144 BPM | Bright arpeggios |
+| Solar Drive | 160 BPM | Fast arcade energy |
+
+It runs on the FM-1 itself, with synthesized music
 and sound effects, timing judgements, combos, accuracy and a results screen.
 
 Use the **two bottom-row white keys at each end** of the keyboard: the left
@@ -25,17 +33,19 @@ Their LEDs stay lit; the upper-row keys are unused.
 | PLAY | Start, pause/resume, retry from results |
 | REC | Restart the current track |
 | HOME | Return to the menu |
+| FX / SEQ on the menu | Previous / next track |
+| SEQ on results | Start the next track |
 | OCT − / + on the menu | Switch Normal / Hard |
 | K1 on the menu or while paused | Adjust timing offset |
 | MASTER | Volume |
 
-There is currently **one track**: “Play to retry” replays it. More tracks,
-a track selector and results-screen advancement are planned; they are not
-part of this version yet.
+On results, **PLAY retries** the same track and **SEQ starts the next track**.
+After Solar Drive, next wraps back to Neon Current. Best scores are kept
+separately for each track and difficulty until power-off.
 
 See the [Pulsefall guide](games/rhythm/README.md) for building, testing,
 installation and the standalone desktop simulator. On desktop, use D F J K
-for the four lanes and Enter to start or pause.
+for the four lanes, Enter to start or pause, and left/right arrows to choose tracks.
 
 ## Installing games
 
