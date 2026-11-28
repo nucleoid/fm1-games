@@ -37,6 +37,14 @@ See the [Pulsefall guide](games/rhythm/README.md) for building, testing,
 installation and the standalone desktop simulator. On desktop, use D F J K
 for the four lanes and Enter to start or pause.
 
+## Installing games
+
+To install a game, just plug your FM-1 into your computer via USB, turn it on,
+and ask your coding agent to install the game you'd like from this repository.
+
+For example: **“Install Pulsefall from https://github.com/nucleoid/fm1-games
+on my connected FM-1.”**
+
 ## Working on a game
 
 Start in the game's directory. Both games include matching M-VAVE source
