@@ -6,8 +6,15 @@ function boot(){const s=new WebAssembly.Instance(moduleBytes).exports;s._initial
 const names=['mode','hard','score','best','combo','max_combo','perfect','great','good','miss','stray','total','judgement','last_lane','feedback_until','position','offset','song'];
 function state(s){const a=new Int32Array(s.memory.buffer,s.rh_state(),18);return Object.fromEntries(names.map((n,i)=>[n,a[i]]))}
 function advance(s,n){let audible=false;for(let i=0;i<n;i++){const p=s.sim_render();audible ||= new Float32Array(s.memory.buffer,p,256).some(v=>v!==0)}return audible}
-function button(s,k){s.sim_control(0,k,1);advance(s,4);s.sim_control(0,k,0)}
+function assertLights(s){
+  const mode=state(s).mode, active=[8,12,13,...(mode===0?[0,1,2,11]:mode===3?[11]:[])];
+  const leds=new Uint8Array(s.memory.buffer,s.sim_state()+168,41);
+  for(let button=0;button<14;button++)assert.equal(leds[button],+active.includes(button),'Active panel lights, mode '+mode+', button '+button);
+  for(let key=0;key<27;key++)assert.equal(leds[key+14],+keys.includes(key),'Lane key light '+key);
+}
+function button(s,k){s.sim_control(0,k,1);advance(s,4);s.sim_control(0,k,0);assertLights(s)}
 const s=boot();advance(s,30);
+assertLights(s);
 const leds=new Uint8Array(s.memory.buffer,s.sim_state()+168,41);
 for(let key=0;key<27;key++)assert.equal(leds[key+14],+keys.includes(key),'Only bottom-row end keys are lit: '+key);
 const title=Buffer.from(new Uint8Array(s.memory.buffer,s.sim_pixels(),115200));
@@ -47,6 +54,7 @@ for(let song=0;song<4;song++)for(const hard of [0,1]){
     assert(at<=3500000,'Song clock must be bounded');
   }
   const g=state(t);assert.equal(g.perfect,g.total);assert.equal(g.miss,0);assert.equal(g.stray,0);
+  assertLights(t);
   assert.equal(g.score,g.total*1000);assert.equal(g.max_combo,g.total);
   assert.deepEqual(Buffer.from(new Uint8Array(t.memory.buffer,t.sim_flash(),536576)),flash);
   advance(t,30);fs.writeFileSync('build/pulsefall-results.rgb565',Buffer.from(new Uint8Array(t.memory.buffer,t.sim_pixels(),115200)));

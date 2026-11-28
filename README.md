@@ -27,6 +27,8 @@ and sound effects, timing judgements, combos, accuracy and a results screen.
 Use the **two bottom-row white keys at each end** of the keyboard: the left
 pair controls lanes 1–2 and the right pair lanes 3–4, reading left to right.
 Their LEDs stay lit; the upper-row keys are unused.
+Panel buttons also light when their actions are available: FX/SEQ and OCT
+on the menu, SEQ on results, and PLAY/REC/HOME throughout.
 
 | Control | Action |
 | --- | --- |

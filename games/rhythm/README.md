@@ -40,6 +40,10 @@ The lane keys are the two outermost bottom-row (white) keys at each end of the
 keyboard; their LEDs stay lit. The upper-row keys are unused. Holding
 one does not retrigger: release and tap again for each note.
 
+Panel backlights show which buttons work on the current screen. PLAY, REC
+and HOME stay lit. The menu also lights FX/SEQ for tracks and OCT −/+ for
+difficulty; results light SEQ for next track. Inactive panel buttons turn off.
+
 Perfect is within approximately 45 ms, Great within 90 ms and Good within
 140 ms. Extra lane presses during the song break the combo and cost points.
 Count-in practice taps are free. There is no mid-song failure: finish to see
@@ -107,9 +111,9 @@ Installed on the connected FM-1 on 2026-11-29 NZ time, replacing Invaders.
 Vendor update completed and verified the build after reboot. An independent
 reconnect also confirmed identity FM-1_8000014 and the expected build hash:
 
-- Build: ef87032857ec93d3d3b171ccae24c55c149e18a41f55267eff6d4fff91742d4a
-- Package SHA-256: e0a7d161af76a3ee49159f8d70a12373e683efe20ada88a6601cc2805ff4f68e
-- App image: 434648 bytes; fixed flash layout and SRAM/BLE/USB checks passed.
+- Build: 66c2e7af55f5f7f714cb650bd3d571bde47d17ac95bd63a3a913bb6a52d6892c
+- Package SHA-256: bd31720587e8fcff4954300adafbb5c2fdf02fb3b676e59a50e14fe25c25c0c2
+- App image: 434680 bytes; fixed flash layout and SRAM/BLE/USB checks passed.
 
 Physical listening, visual latency and gameplay feel still need user feedback.
 Builds do not flash automatically. The separate Windows installer is:

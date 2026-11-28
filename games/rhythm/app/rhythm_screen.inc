@@ -127,7 +127,11 @@ static void rh_screen_control(void)
     rh_update(&rhythm,rh_audio_position(rh_epoch),lanes);
     if (count != rhythm.perfect+rhythm.great+rhythm.good+rhythm.miss+rhythm.stray) rh_audio_feedback(rhythm.judgement);
     if (rhythm.mode == RH_RESULTS) rh_audio_command(0,rh_epoch,rhythm.song);
-    fm1_led_set(PLAY,rhythm.mode == RH_PLAY); fm1_led_set(REC,1);
+    /* Light every usable panel button, clearing lights when its action is inactive. */
+    unsigned buttons = BUTTON(HOME)|BUTTON(PLAY)|BUTTON(REC);
+    if (rhythm.mode == RH_TITLE) buttons |= BUTTON(FX)|BUTTON(SEQ)|BUTTON(OCT_DOWN)|BUTTON(OCT_UP);
+    if (rhythm.mode == RH_RESULTS) buttons |= BUTTON(SEQ);
+    for (unsigned i = 0; i < 14; ++i) fm1_led_set(i,!!(buttons & (1U << i)));
     uint32_t now = fm1_millis();
     if (!rh_band && now-rh_frame_time < 33) return;
     for (unsigned n = 0; n < PAINT_BANDS; ++n) {
