@@ -7,7 +7,7 @@ and documentation. Games currently install as separate firmware images.
 | Game | Status | Details |
 | --- | --- | --- |
 | [Invaders](games/invaders/INVADERS.md) | Implemented and installed | Arcade shooter with music, effects and physical key controls. |
-| [Vertical rhythm game](games/rhythm/README.md) | Planned next | Vertical-scrolling rhythm gameplay, inspired by the user's Rhythm Strike reference on Steam. |
+| [Pulsefall](games/rhythm/README.md) | Implemented | Four-lane vertical rhythm game, original soundtrack, Normal/Hard charts and sample-clock scoring. |
 
 ## Working on a game
 
@@ -36,6 +36,7 @@ Invaders is based on [m-vave/fm1_open](https://github.com/m-vave/fm1_open), comm
 copyright notices, licenses and third-party notices are retained inside its
 directory. [License](games/invaders/LICENSE.md) and
 [component terms](games/invaders/THIRD_PARTY.md) apply to the relevant files.
+Both games retain matching SDK/source kits so their builds remain independent.
 New collection-owned source and documentation use GPLv3 only with the FM1 SDK
 linking exception in [LICENSE.md](LICENSE.md). Separately licensed components
 retain their own terms; the binary SDK's proprietary source is not supplied.

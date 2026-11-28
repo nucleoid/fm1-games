@@ -8,4 +8,5 @@
 - Keep downloaded toolchains, build outputs, device logs and install receipts ignored.
 - Run the affected game's tests and firmware checks for executable changes.
 - Distinguish simulator tests, device build/hash verification and actual user gameplay.
-- The next game is the vertical-scrolling rhythm game described in `games/rhythm/README.md`.
+- Pulsefall, the vertical-scrolling rhythm game, lives in `games/rhythm/` and also includes its complete matching SDK kit.
+- Pulsefall timing is driven by audio sample count. Keep chart judgement and song scheduling on the same rational sample grid; never substitute display or wall-clock time.

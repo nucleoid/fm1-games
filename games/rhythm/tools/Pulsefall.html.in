@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulsefall · FM-1 rhythm game</title>
+<style>
+body{margin:0;background:#080b15;color:#d4e9f9;font:15px system-ui;display:grid;place-items:center;min-height:100vh}main{text-align:center;padding:20px;max-width:650px}h1{font-weight:800;letter-spacing:7px;color:#5bf5e5;margin:8px}p{color:#9cafc6;line-height:1.6}canvas{width:min(82vw,480px);height:auto;image-rendering:pixelated;border:10px solid #253044;border-radius:14px;box-shadow:0 20px 80px #000a}nav{display:flex;gap:7px;justify-content:center;margin:12px;flex-wrap:wrap}button{font:inherit;color:#eef;background:#25334b;border:1px solid #526682;padding:12px 18px;border-radius:7px;touch-action:none}button:active{background:#476b87}.lane:nth-child(1){border-color:#0ff}.lane:nth-child(2){border-color:#d5f}.lane:nth-child(3){border-color:#fa5}.lane:nth-child(4){border-color:#5f7}small{color:#758ba7}
+</style>
+<main><h1>PULSEFALL</h1><p>NEON CURRENT · 128 BPM · Four lanes. One audio clock.</p>
+<canvas width="240" height="240" aria-label="Pulsefall FM-1 display"></canvas>
+<nav><button class="lane" data-key="KeyD">D / 1</button><button class="lane" data-key="KeyF">F / 2</button><button class="lane" data-key="KeyJ">J / 3</button><button class="lane" data-key="KeyK">K / 4</button></nav>
+<nav><button data-key="Enter">Play / Pause</button><button data-key="KeyR">Retry</button><button data-key="Escape">Menu</button><button data-key="ArrowUp">Difficulty</button></nav>
+<p>Desktop: D F J K · Enter start/pause · R retry · Esc menu<br>FM-1: two outermost keys at each end, left to right · PLAY pause · REC retry · HOME menu<br>OCT changes difficulty on the menu. K1 adjusts timing ±150 ms.</p>
+<p id="status">Press Enter to start with sound.</p><small>Actual C game in the SDK simulator. No USB connection or firmware installation.<br>Original music and game source: GPLv3 with the FM1 SDK linking exception.</small></main>
+<script>
+(async()=>{
+ const {instance}=await WebAssembly.instantiate(Uint8Array.from(atob('__WASM__'),c=>c.charCodeAt(0)),{}),s=instance.exports;
+ s._initialize();s.sim_boot(3);
+ const ctx=document.querySelector('canvas').getContext('2d'),im=ctx.createImageData(240,240);
+ const mapping={KeyD:[1,0],KeyF:[1,1],KeyJ:[1,25],KeyK:[1,26],Enter:[0,12],KeyR:[0,13],Escape:[0,8],ArrowUp:[0,1],ArrowDown:[0,0]};
+ let audio,node,acc=0,last=performance.now();const held=new Set();
+ function sound(){
+   if(!audio){
+     audio=new AudioContext({sampleRate:44100});node=audio.createScriptProcessor(1024,0,2);
+     node.onaudioprocess=e=>{const l=e.outputBuffer.getChannelData(0),r=e.outputBuffer.getChannelData(1);
+       for(let at=0;at<l.length;at+=128){const p=new Float32Array(s.memory.buffer,s.sim_render(),256);for(let n=0;n<128;n++){l[at+n]=p[n*2];r[at+n]=p[n*2+1]}}};
+     node.connect(audio.destination);
+   }
+   audio.resume().then(()=>document.querySelector('#status').textContent='Sound on · hit notes at the coloured line.').catch(()=>{});
+ }
+ function input(code,down){const m=mapping[code];if(!m)return;if(down)sound();if(down===held.has(code))return;down?held.add(code):held.delete(code);s.sim_control(...m,+down)}
+ addEventListener('keydown',e=>{if(mapping[e.code]){e.preventDefault();input(e.code,true)}});
+ addEventListener('keyup',e=>{if(mapping[e.code]){e.preventDefault();input(e.code,false)}});
+ addEventListener('blur',()=>{for(const k of [...held])input(k,false);if(new Uint32Array(s.memory.buffer,s.rh_state(),1)[0]===1){s.sim_control(0,12,1);s.sim_control(0,12,0)}});
+ document.querySelectorAll('button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);input(b.dataset.key,true)};b.onpointerup=b.onpointercancel=()=>input(b.dataset.key,false)});
+ function frame(now){if(audio?.state==='running')acc=0;else acc+=Math.min(now-last,100);last=now;while(acc>=128000/44100){s.sim_render();acc-=128000/44100}
+   const p=new Uint16Array(s.memory.buffer,s.sim_pixels(),57600);for(let i=0;i<p.length;i++){const v=p[i],o=i*4;im.data[o]=((v>>11)&31)*255/31;im.data[o+1]=((v>>5)&63)*255/63;im.data[o+2]=(v&31)*255/31;im.data[o+3]=255}ctx.putImageData(im,0,0);requestAnimationFrame(frame)
+ }requestAnimationFrame(frame);
+})().catch(e=>document.querySelector('#status').textContent='Could not load: '+e.message);
+</script>
