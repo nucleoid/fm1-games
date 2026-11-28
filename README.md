@@ -9,6 +9,17 @@ and documentation. Games currently install as separate firmware images.
 | [Invaders](games/invaders/INVADERS.md) | Implemented and installed | Arcade shooter with music, effects and physical key controls. |
 | [Pulsefall](games/rhythm/README.md) | Implemented and installed | Four-lane vertical rhythm game, original soundtrack, Normal/Hard charts and sample-clock scoring. |
 
+## Screenshots
+
+Actual game screens captured from the included SDK simulators, enlarged 2×.
+
+| Invaders | Pulsefall |
+| --- | --- |
+| <img src="docs/screenshots/invaders-gameplay.png" alt="Invaders gameplay with alien formations, shields and laser shots" width="320"> | <img src="docs/screenshots/pulsefall-gameplay.png" alt="Pulsefall gameplay with four coloured note lanes and a combo counter" width="320"> |
+| <img src="docs/screenshots/invaders-menu.png" alt="FM1 Invaders title screen and controls" width="320"> | <img src="docs/screenshots/pulsefall-menu.png" alt="Pulsefall track selection menu and controls" width="320"> |
+
+[Regenerate these screenshots](docs/screenshots/README.md).
+
 ## Pulsefall
 
 The current playable version includes four original tracks, each with a
