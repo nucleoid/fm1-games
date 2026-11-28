@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const moduleBytes=new WebAssembly.Module(fs.readFileSync('build/web/simulator.wasm'));
-const keys=[0,1,25,26];
+const keys=[0,2,24,26];
 function boot(){const s=new WebAssembly.Instance(moduleBytes).exports;s._initialize();s.sim_boot(3);return s}
 const names=['mode','hard','score','best','combo','max_combo','perfect','great','good','miss','stray','total','judgement','last_lane','feedback_until','position','offset'];
 function state(s){const a=new Int32Array(s.memory.buffer,s.rh_state(),17);return Object.fromEntries(names.map((n,i)=>[n,a[i]]))}
 function advance(s,n){let audible=false;for(let i=0;i<n;i++){const p=s.sim_render();audible ||= new Float32Array(s.memory.buffer,p,256).some(v=>v!==0)}return audible}
 function button(s,k){s.sim_control(0,k,1);advance(s,4);s.sim_control(0,k,0)}
 const s=boot();advance(s,30);
+const leds=new Uint8Array(s.memory.buffer,s.sim_state()+168,41);
+for(let key=0;key<27;key++)assert.equal(leds[key+14],+keys.includes(key),'Only bottom-row end keys are lit: '+key);
 const title=Buffer.from(new Uint8Array(s.memory.buffer,s.sim_pixels(),115200));
 assert(title.some(v=>v));button(s,12);assert.equal(state(s).mode,1);
 assert(advance(s,50));button(s,12);advance(s,20);const clock=s.rh_clock();
@@ -25,7 +27,7 @@ assert.equal(state(heldTest).perfect,1,'Holding a key cannot hit subsequent note
 assert(state(heldTest).miss>0);
 const wrongKey=boot();button(wrongKey,12);
 while(wrongKey.rh_clock()<wrongKey.rh_due(0))wrongKey.sim_render();
-for(let key=2;key<25;key++)wrongKey.sim_control(1,key,1);
+for(let key=0;key<27;key++)if(!keys.includes(key))wrongKey.sim_control(1,key,1);
 assert.equal(state(wrongKey).perfect,0,'Only the lit lane keys judge notes');
 assert.equal(state(wrongKey).stray,0);
 for(const hard of [0,1]){

@@ -15,7 +15,7 @@ Tap notes when they reach the coloured line near the bottom of each lane.
 
 | Control | Action |
 | --- | --- |
-| Two outermost keys at each end | Lanes 1-4, left to right |
+| Two bottom-row keys at each end | Lanes 1-4, left to right |
 | PLAY | Start, pause/resume, retry from results |
 | REC | Restart with a new count-in |
 | HOME | Return to menu |
@@ -23,8 +23,8 @@ Tap notes when they reach the coloured line near the bottom of each lane.
 | K1 on menu or pause | Timing offset, -150 to +150 ms in 5 ms steps |
 | MASTER knob | Volume; fully down mutes |
 
-The lane keys are the two outermost keys at each end of the
-keyboard; their LEDs stay lit. Other note keys do not judge notes. Holding
+The lane keys are the two outermost bottom-row (white) keys at each end of the
+keyboard; their LEDs stay lit. The upper-row keys are unused. Holding
 one does not retrigger: release and tap again for each note.
 
 Perfect is within approximately 45 ms, Great within 90 ms and Good within
@@ -92,8 +92,8 @@ Installed on the connected FM-1 on 2026-11-29 NZ time, replacing Invaders.
 Vendor update completed and verified the build after reboot. An independent
 reconnect also confirmed identity FM-1_8000014 and the expected build hash:
 
-- Build: bf72e700cdad73cd7d6de225c49fcf91916340ed24923db5a9bd078c8b07e2e5
-- Package SHA-256: 3a1dc40bb89059c66eca67f3958e7c83fe49912f23214691b2f3cdd86015c821
+- Build: f1f7efafcf7f8742ffd64beb355c027c1871c62d92e3522b01ad3c2106816c94
+- Package SHA-256: a3806bc3ab29d820faaa2f34ddc82605aab883cdc3c735bed99caeb798c20d36
 - App image: 433324 bytes; fixed flash layout and SRAM/BLE/USB checks passed.
 
 Physical listening, visual latency and gameplay feel still need user feedback.

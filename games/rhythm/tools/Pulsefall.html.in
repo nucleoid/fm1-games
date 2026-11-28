@@ -9,14 +9,14 @@ body{margin:0;background:#080b15;color:#d4e9f9;font:15px system-ui;display:grid;
 <canvas width="240" height="240" aria-label="Pulsefall FM-1 display"></canvas>
 <nav><button class="lane" data-key="KeyD">D / 1</button><button class="lane" data-key="KeyF">F / 2</button><button class="lane" data-key="KeyJ">J / 3</button><button class="lane" data-key="KeyK">K / 4</button></nav>
 <nav><button data-key="Enter">Play / Pause</button><button data-key="KeyR">Retry</button><button data-key="Escape">Menu</button><button data-key="ArrowUp">Difficulty</button></nav>
-<p>Desktop: D F J K · Enter start/pause · R retry · Esc menu<br>FM-1: two outermost keys at each end, left to right · PLAY pause · REC retry · HOME menu<br>OCT changes difficulty on the menu. K1 adjusts timing ±150 ms.</p>
+<p>Desktop: D F J K · Enter start/pause · R retry · Esc menu<br>FM-1: two bottom-row keys at each end, left to right · PLAY pause · REC retry · HOME menu<br>OCT changes difficulty on the menu. K1 adjusts timing ±150 ms.</p>
 <p id="status">Press Enter to start with sound.</p><small>Actual C game in the SDK simulator. No USB connection or firmware installation.<br>Original music and game source: GPLv3 with the FM1 SDK linking exception.</small></main>
 <script>
 (async()=>{
  const {instance}=await WebAssembly.instantiate(Uint8Array.from(atob('__WASM__'),c=>c.charCodeAt(0)),{}),s=instance.exports;
  s._initialize();s.sim_boot(3);
  const ctx=document.querySelector('canvas').getContext('2d'),im=ctx.createImageData(240,240);
- const mapping={KeyD:[1,0],KeyF:[1,1],KeyJ:[1,25],KeyK:[1,26],Enter:[0,12],KeyR:[0,13],Escape:[0,8],ArrowUp:[0,1],ArrowDown:[0,0]};
+ const mapping={KeyD:[1,0],KeyF:[1,2],KeyJ:[1,24],KeyK:[1,26],Enter:[0,12],KeyR:[0,13],Escape:[0,8],ArrowUp:[0,1],ArrowDown:[0,0]};
  let audio,node,acc=0,last=performance.now();const held=new Set();
  function sound(){
    if(!audio){

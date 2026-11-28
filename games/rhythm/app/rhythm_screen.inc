@@ -4,7 +4,7 @@
 static struct rh_game rhythm, rh_picture;
 /* Retain the original SDK control dependencies, as in the Invaders integration. */
 static volatile unsigned rh_active = 1;
-static const uint8_t rh_keys[4] = {0,1,25,26}; /* Two outermost keys at each end, left to right. */
+static const uint8_t rh_keys[4] = {0,2,24,26}; /* Two bottom-row white keys at each end, left to right. */
 static const uint16_t rh_colors[4] = {0x07ff,0xc29f,0xfd20,0x07e0};
 static unsigned rh_epoch, rh_band, rh_frame_time, rh_previous_buttons, rh_previous_keys, rh_held, rh_picture_held;
 static const char *rh_rank(unsigned accuracy)
@@ -57,7 +57,7 @@ static void rh_screen_draw(void)
     if (g->mode == RH_TITLE || g->mode == RH_PAUSE) {
         paint_fill(14,57,212,123,PANEL);
         text(g->mode == RH_TITLE ? 24 : 72,68,g->mode == RH_TITLE ? "PULSEFALL" : "PAUSED",2,ACCENT,PANEL);
-        text(35,94,"TWO KEYS EACH END",1,TEXT,PANEL);
+        text(35,94,"BOTTOM ROW END KEYS",1,TEXT,PANEL);
         text(50,109,"HIT AT THE LINE",1,TEXT,PANEL);
         text(47,130,g->hard ? "HARD" : "NORMAL",1,AMBER,PANEL);
         text(106,130,g->mode == RH_TITLE ? "OCT TO CHANGE" : "HOME FOR MENU",1,DIM,PANEL);
