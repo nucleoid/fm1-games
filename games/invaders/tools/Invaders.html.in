@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FM1 Invaders — device simulator</title>
+<style>
+body{margin:0;background:#080d16;color:#c4d6e9;font:16px system-ui;display:grid;place-items:center;min-height:100vh}
+main{max-width:600px;padding:24px;text-align:center}h1{color:#65eddf;letter-spacing:4px;font-size:24px;margin-bottom:8px}
+p{line-height:1.6;color:#93a8c3}canvas{width:min(80vw,480px);height:auto;image-rendering:pixelated;background:black;border:12px solid #202b3c;border-radius:16px;box-shadow:0 20px 80px #0008}
+nav{display:flex;gap:8px;justify-content:center;margin-top:20px;flex-wrap:wrap}button{background:#20334b;color:#e0f2ff;border:1px solid #47617e;border-radius:8px;padding:14px;font:inherit;touch-action:none}button:active{background:#367282}.small{font-size:12px}
+</style>
+<main><h1>FM1 INVADERS</h1><p>The actual C game, running in the SDK simulator.</p>
+<canvas width="240" height="240" aria-label="FM1 game screen"></canvas>
+<nav><button data-key="ArrowLeft">◀ Left</button><button data-key="ArrowRight">Right ▶</button><button data-key="Space">Fire</button><button data-key="KeyB">Bomb</button><button data-key="Enter">Play / Pause</button></nav>
+<p>← → move · Space fire · B bomb · Enter play/pause<br>Device: outermost keys move · next inward keys fire · REC bomb · PLAY pause<br>Sound starts after your first keypress or button click.</p>
+<p class="small">Desktop simulation only. Opening this file does not connect to USB or install firmware.<br>GPLv3 with FM1 SDK linking exception. Source and notices accompany this local build.</p>
+<p id="status" class="small">Loading…</p></main>
+<script>
+(async()=>{
+ const bytes=Uint8Array.from(atob('__WASM__'),c=>c.charCodeAt(0));
+ const {instance}=await WebAssembly.instantiate(bytes,{}),s=instance.exports;
+ s._initialize();s.sim_boot(3);
+ const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),im=ctx.createImageData(240,240);
+ const mapping={ArrowLeft:[1,0],ArrowRight:[1,26],Space:[1,1],KeyB:[0,13],Enter:[0,12],KeyP:[0,12]};
+ let audio;
+ function enableAudio(){
+   if(!audio){
+     audio=new AudioContext({sampleRate:44100});
+     const node=audio.createScriptProcessor(1024,0,2);
+     node.onaudioprocess=e=>{
+       const left=e.outputBuffer.getChannelData(0),right=e.outputBuffer.getChannelData(1);
+       for(let at=0;at<left.length;at+=128){
+         const p=new Float32Array(s.memory.buffer,s.sim_render(),256);
+         for(let n=0;n<128;n++){left[at+n]=p[n*2];right[at+n]=p[n*2+1]}
+       }
+     };
+     node.connect(audio.destination);
+   }
+   audio.resume().catch(()=>{});
+ }
+ const held=new Set();
+ function input(code,down){const m=mapping[code];if(!m)return;if(down)enableAudio();if(down===held.has(code))return;down?held.add(code):held.delete(code);s.sim_control(...m,+down);}
+ addEventListener('keydown',e=>{if(mapping[e.code]){e.preventDefault();input(e.code,true)}});
+ addEventListener('keyup',e=>{if(mapping[e.code]){e.preventDefault();input(e.code,false)}});
+ addEventListener('blur',()=>{for(const code of [...held])input(code,false)});
+ document.querySelectorAll('button').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);input(b.dataset.key,true)};b.onpointerup=b.onpointercancel=()=>input(b.dataset.key,false)});
+ let last=performance.now(),acc=0;
+ function frame(now){if(audio?.state==='running')acc=0;else acc+=Math.min(now-last,100);last=now;while(acc>=128000/44100){s.sim_render();acc-=128000/44100}
+ const p=new Uint16Array(s.memory.buffer,s.sim_pixels(),57600);
+ for(let i=0;i<p.length;i++){const v=p[i],o=i*4;im.data[o]=((v>>11)&31)*255/31;im.data[o+1]=((v>>5)&63)*255/63;im.data[o+2]=(v&31)*255/31;im.data[o+3]=255}
+ ctx.putImageData(im,0,0);requestAnimationFrame(frame)}
+ document.querySelector('#status').textContent='Ready · 240 × 240 native display';requestAnimationFrame(frame);
+})().catch(e=>document.querySelector('#status').textContent='Could not load game: '+e.message);
+</script>
