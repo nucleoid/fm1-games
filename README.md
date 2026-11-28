@@ -7,21 +7,49 @@ and documentation. Games currently install as separate firmware images.
 | Game | Status | Details |
 | --- | --- | --- |
 | [Invaders](games/invaders/INVADERS.md) | Implemented and installed | Arcade shooter with music, effects and physical key controls. |
-| [Pulsefall](games/rhythm/README.md) | Implemented | Four-lane vertical rhythm game, original soundtrack, Normal/Hard charts and sample-clock scoring. |
+| [Pulsefall](games/rhythm/README.md) | Implemented and installed | Four-lane vertical rhythm game, original soundtrack, Normal/Hard charts and sample-clock scoring. |
+
+## Pulsefall
+
+The current playable version includes **Neon Current**, an original 128 BPM
+electro track, with a four-beat count-in and 32 bars of music. Both Normal and
+Hard charts are available. It runs on the FM-1 itself, with synthesized music
+and sound effects, timing judgements, combos, accuracy and a results screen.
+
+Use the **two bottom-row white keys at each end** of the keyboard: the left
+pair controls lanes 1–2 and the right pair lanes 3–4, reading left to right.
+Their LEDs stay lit; the upper-row keys are unused.
+
+| Control | Action |
+| --- | --- |
+| PLAY | Start, pause/resume, retry from results |
+| REC | Restart the current track |
+| HOME | Return to the menu |
+| OCT − / + on the menu | Switch Normal / Hard |
+| K1 on the menu or while paused | Adjust timing offset |
+| MASTER | Volume |
+
+There is currently **one track**: “Play to retry” replays it. More tracks,
+a track selector and results-screen advancement are planned; they are not
+part of this version yet.
+
+See the [Pulsefall guide](games/rhythm/README.md) for building, testing,
+installation and the standalone desktop simulator. On desktop, use D F J K
+for the four lanes and Enter to start or pause.
 
 ## Working on a game
 
-Start in the game's directory. Invaders includes its matching M-VAVE source
-and binary SDK, so its original build scripts work without path changes:
+Start in the game's directory. Both games include matching M-VAVE source
+and binary SDKs. To build Pulsefall:
 
 ```powershell
-cd games/invaders
+cd games/rhythm
 ./sdk/Build.ps1 -FirmwareOnly -Toolchain 'C:/JL/pi32'
-./tools/Build-InvadersPreview.ps1
+./tools/Build-PulsefallPreview.ps1
 ```
 
-See [Invaders' guide](games/invaders/INVADERS.md) for controls, dependencies,
-tests and installation details. Build outputs, downloaded compilers, device
+The [Invaders guide](games/invaders/INVADERS.md) covers its corresponding build,
+controls and tests. Build outputs, downloaded compilers, device
 logs and local receipts stay out of Git. Building or testing does not flash
 the device; the installer is a separate action.
 
