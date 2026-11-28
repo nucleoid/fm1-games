@@ -8,15 +8,16 @@ and documentation. Games currently install as separate firmware images.
 | --- | --- | --- |
 | [Invaders](games/invaders/INVADERS.md) | Implemented and installed | Arcade shooter with music, effects and physical key controls. |
 | [Pulsefall](games/rhythm/README.md) | Implemented and installed | Four-lane vertical rhythm game, original soundtrack, Normal/Hard charts and sample-clock scoring. |
+| [Blackout](games/blackout/README.md) | Implemented and installed | Lights Out on all 27 piano keys. Solve 20 circuits by switching every light off. |
 
 ## Screenshots
 
 Actual game screens captured from the included SDK simulators, enlarged 2×.
 
-| Invaders | Pulsefall |
-| --- | --- |
-| <img src="docs/screenshots/invaders-gameplay.png" alt="Invaders gameplay with alien formations, shields and laser shots" width="320"> | <img src="docs/screenshots/pulsefall-gameplay.png" alt="Pulsefall gameplay with four coloured note lanes and a combo counter" width="320"> |
-| <img src="docs/screenshots/invaders-menu.png" alt="FM1 Invaders title screen and controls" width="320"> | <img src="docs/screenshots/pulsefall-menu.png" alt="Pulsefall track selection menu and controls" width="320"> |
+| Invaders | Pulsefall | Blackout |
+| --- | --- | --- |
+| <img src="docs/screenshots/invaders-gameplay.png" alt="Invaders gameplay with alien formations, shields and laser shots" width="320"> | <img src="docs/screenshots/pulsefall-gameplay.png" alt="Pulsefall gameplay with four coloured note lanes and a combo counter" width="320"> | <img src="docs/screenshots/blackout-gameplay.png" alt="Blackout circuit 12 with the lit keys and move count" width="320"> |
+| <img src="docs/screenshots/invaders-menu.png" alt="FM1 Invaders title screen and controls" width="320"> | <img src="docs/screenshots/pulsefall-menu.png" alt="Pulsefall track selection menu and controls" width="320"> | <img src="docs/screenshots/blackout-menu.png" alt="Blackout tutorial circuit and rules" width="320"> |
 
 [Regenerate these screenshots](docs/screenshots/README.md).
 
@@ -70,7 +71,7 @@ on my connected FM-1.”**
 
 ## Working on a game
 
-Start in the game's directory. Both games include matching M-VAVE source
+Start in the game's directory. All games include matching M-VAVE source
 and binary SDKs. To build Pulsefall:
 
 ```powershell
@@ -95,7 +96,7 @@ Invaders is based on [m-vave/fm1_open](https://github.com/m-vave/fm1_open), comm
 copyright notices, licenses and third-party notices are retained inside its
 directory. [License](games/invaders/LICENSE.md) and
 [component terms](games/invaders/THIRD_PARTY.md) apply to the relevant files.
-Both games retain matching SDK/source kits so their builds remain independent.
+All games retain matching SDK/source kits so their builds remain independent.
 New collection-owned source and documentation use GPLv3 only with the FM1 SDK
 linking exception in [LICENSE.md](LICENSE.md). Separately licensed components
 retain their own terms; the binary SDK's proprietary source is not supplied.

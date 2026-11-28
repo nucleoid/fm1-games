@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
-// Capture the real C games' RGB565 LCD output. Requires both web builds first.
+// Capture the real C games' RGB565 LCD output. Build each web simulator first.
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
@@ -66,3 +66,10 @@ while(rhythm.rh_clock()<44100*10){
   }
 }
 capture(rhythm,'pulsefall-gameplay.png');
+
+const blackout=boot('blackout');
+capture(blackout,'blackout-menu.png');
+for(let level=0;level<11;level++)button(blackout,11);
+button(blackout,12);
+blackout.sim_control(1,0,1);blackout.sim_control(1,0,0);advance(blackout,30);
+capture(blackout,'blackout-gameplay.png');
