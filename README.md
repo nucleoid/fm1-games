@@ -1,14 +1,14 @@
 # FM-1 Games
 
 Games for the M-VAVE FM-1's own screen, backlit keys and audio output.
-**FM1 Arcade** puts Invaders, Pulsefall and Blackout together on the device,
+**FM1 Arcade** puts eight games together on the device,
 with a startup game chooser.
 
 ## Install FM1 Arcade
 
 Plug your FM-1 into your computer via USB, turn it on, and ask your coding
 agent to install **FM1 Arcade** from this repository. One installation includes
-all three games and Pulsefall's four tracks.
+all eight games and Pulsefall's four tracks.
 
 For example:
 
@@ -24,14 +24,14 @@ USB installation with the included Windows tools.
 
 | Control | Action |
 | --- | --- |
-| SELECT in the chooser | Choose a game, wrapping through all three |
+| SELECT in the chooser | Scroll through eight games, wrapping at either end |
 | PLAY in the chooser | Open the selected game |
 | Hold HOME in any game | Return to the chooser after about three quarters of a second |
 | Short HOME press | Perform the current game's HOME action |
 | MASTER | Adjust volume |
 
-Switching pauses Invaders and Pulsefall. Reopen either game and press **PLAY**
-to resume. Blackout keeps its current circuit, moves and undo history.
+Switching pauses action games and Echo Chamber. Reopen a paused game and press
+**PLAY** to resume. Blackout keeps its current circuit, moves and undo history.
 Progress and best scores stay in memory until power-off.
 
 The battery gauge stays visible at the top right on the chooser and every game
@@ -48,13 +48,23 @@ identify the controls. In Blackout, they show the puzzle itself.
 | [Invaders](games/invaders/INVADERS.md) | Space Invaders style shooter with waves, shields, bombs, music and effects |
 | [Pulsefall](games/rhythm/README.md) | Four-lane rhythm game with four original tracks, Normal/Hard charts, combos and accuracy scoring |
 | [Blackout](games/blackout/README.md) | Lights Out across all 27 piano keys, with 20 circuits and undo |
+| [Ricochet](games/arcade/README.md#new-games) | KNOB4-controlled brick breaker with explosive bricks, multiball and waves |
+| [Echo Chamber](games/arcade/README.md#new-games) | Repeat growing sequences of illuminated keys and synth tones |
+| [Coil](games/arcade/README.md#new-games) | Snake with obstacles, food and a growing musical loop |
+| [Stackfall](games/arcade/README.md#new-games) | Seven falling block shapes, rotation, line clears and increasing speed |
+| [Afterburn](games/arcade/README.md#new-games) | Dodge traffic, collect fuel and boost for extra points |
 
-The game guides also document their separately buildable versions. The
-combined firmware and its installation tools live in [games/arcade](games/arcade/README.md).
+Ricochet uses **KNOB4**: turn slowly for fine paddle adjustments and quickly
+for accelerated sweeps. Reversing restores fine control; the paddle stops when
+you stop turning.
+
+The original three game guides also document their separately buildable versions.
+The five new games live in the combined firmware in [games/arcade](games/arcade/README.md).
 
 ## Screenshots
 
-<img src="docs/screenshots/arcade-chooser.png" alt="FM1 Arcade chooser with Invaders, Pulsefall and Blackout" width="320">
+<img src="docs/screenshots/arcade-chooser.png" alt="FM1 Arcade scrolling chooser, first three games" width="320">
+<img src="docs/screenshots/arcade-more-games.png" alt="FM1 Arcade chooser showing Coil, Stackfall and Afterburn" width="320">
 
 Actual game screens captured from the included SDK simulators, enlarged 2×.
 
@@ -64,6 +74,14 @@ Actual game screens captured from the included SDK simulators, enlarged 2×.
 | <img src="docs/screenshots/invaders-menu.png" alt="FM1 Invaders title screen and controls" width="320"> | <img src="docs/screenshots/pulsefall-menu.png" alt="Pulsefall track selection menu and controls" width="320"> | <img src="docs/screenshots/blackout-menu.png" alt="Blackout tutorial circuit and rules" width="320"> |
 
 [Regenerate these screenshots](docs/screenshots/README.md).
+
+| Ricochet | Echo Chamber | Coil |
+| --- | --- | --- |
+| <img src="docs/screenshots/ricochet-gameplay.png" alt="Ricochet brick breaker" width="240"> | <img src="docs/screenshots/echo-chamber-gameplay.png" alt="Echo Chamber memory sequence" width="240"> | <img src="docs/screenshots/coil-gameplay.png" alt="Coil snake and obstacles" width="240"> |
+
+| Stackfall | Afterburn |
+| --- | --- |
+| <img src="docs/screenshots/stackfall-gameplay.png" alt="Stackfall falling blocks" width="240"> | <img src="docs/screenshots/afterburn-gameplay.png" alt="Afterburn traffic and fuel" width="240"> |
 
 ## Invaders
 

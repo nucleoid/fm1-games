@@ -13,7 +13,11 @@ node tools/capture-screenshots.cjs
 Invaders shows live movement/fire; Pulsefall shows Glass Runner on Hard with
 automated taps. Blackout shows circuit 12 after one move. The menu captures show each game's initial screen.
 
-The Arcade capture shows the startup chooser from the combined firmware.
+The Arcade captures show the scrolling chooser's first and last pages. The
+five new games' menu and gameplay captures also come from the combined firmware;
+Ricochet moves with KNOB4 before launch, Echo Chamber shows a demonstration,
+Coil moves toward the right, Stackfall drops its first piece and Afterburn runs
+until the first traffic appears.
 
 All captures include the battery gauge. The simulator supplies a fixed high
 battery reading for these images.

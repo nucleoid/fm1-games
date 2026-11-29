@@ -60,7 +60,7 @@ async function refresh(){
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 async function packageFile(){
   const bytes=fs.readFileSync(path.join(root,'build/dx7/generated/FM1_OFFICIAL_OPEN.fwsc'));
-  if(hash(bytes)!=='6090bab8f0993e237116fb2d39020ced2606d2e3691dba25f84dc5bb3ed289d9')throw Error('Firmware changed since validation');
+  if(hash(bytes)!=='03d690337228b4ebda8eec1afd3719cfcd349b45e66165eae13b82382b4c64c9')throw Error('Firmware changed since validation');
   const raw=FM1Web.inspectPackage(new Uint8Array(bytes));
   const build=JSON.parse(fs.readFileSync(path.join(root,'build/dx7/build-identity.json')));
   return FM1Web.prepare({schema:1,family:7,product:raw.product,build_id:build.build_id,bytes:bytes.length,sha256:hash(bytes),loader_sha256:hash(raw.loader),data:bytes.toString('base64')});

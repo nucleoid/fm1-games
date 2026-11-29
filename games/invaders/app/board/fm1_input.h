@@ -100,12 +100,14 @@ static FM1_AUDIO_CODE void fm1_scan_decode(void)
         } else {
             if(fm1_in.stable[e]<900)fm1_in.stable[e]++;
             if(fm1_in.stable[e]==900) {fm1_in.rest[e]=(uint8_t)phase;fm1_in.edges[e]=0;}
-            if(phase==fm1_in.rest[e]) {
-                int movement=fm1_in.edges[e]/4;
-                int pending=fm1_in.enc_steps[e]+movement;
-                fm1_in.enc_steps[e]=(int16_t)(pending>32767?32767:pending<-32768?-32768:pending);
-                fm1_in.edges[e]=0;
-            }
+        }
+        /* Publish a complete detent immediately, even with no repeated rest sample.
+         * Fast rotation may leave this phase before the next full matrix scan. */
+        if(phase==fm1_in.rest[e]) {
+            int movement=fm1_in.edges[e]/4;
+            int pending=fm1_in.enc_steps[e]+movement;
+            fm1_in.enc_steps[e]=(int16_t)(pending>32767?32767:pending<-32768?-32768:pending);
+            fm1_in.edges[e]=0;
         }
     }
 }

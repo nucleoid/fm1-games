@@ -39,9 +39,9 @@ const rhythm = () => new Int32Array(s.memory.buffer,s.rh_state(),18);
 const invaders = () => new Int32Array(s.memory.buffer,s.arcade_inv(),16);
 advance(50); assert.equal(s.arcade_state(),0); assert(!advance(20));
 const flash = Buffer.from(new Uint8Array(s.memory.buffer,s.sim_flash(),536576));
-s.sim_control(2,0,-1); assert.equal(s.arcade_selected(),2);
-s.sim_control(2,0,4); assert.equal(s.arcade_selected(),0);
-s.sim_control(2,0,-6); assert.equal(s.arcade_selected(),0);
+s.sim_control(2,0,-1); assert.equal(s.arcade_selected(),7);
+s.sim_control(2,0,9); assert.equal(s.arcade_selected(),0);
+s.sim_control(2,0,-16); assert.equal(s.arcade_selected(),0);
 button(11); button(2); assert.equal(s.arcade_selected(),0);
 open(1);
 assert.equal(invaders()[0],0,'Selection PLAY does not also start a game');
@@ -84,6 +84,6 @@ s.sim_control(1,0,0); advance(20);
 note(0);
 assert.equal(new Uint8Array(s.memory.buffer,s.sim_state()+168,41)[14],0);
 home();
-for(let round=0;round<4;round++) for(const game of [1,2,3]) {open(game); advance(20); home();}
+for(let round=0;round<4;round++) for(const game of [1,2,3,4,5,6,7,8]) {open(game); advance(20); home();}
 assert.deepEqual(Buffer.from(new Uint8Array(s.memory.buffer,s.sim_flash(),536576)),flash);
 console.log('PASS chooser, wraparound, short/long HOME, audio, inactive clocks, held-key isolation, state retention, repeated switching and no flash writes.');

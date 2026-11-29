@@ -33,17 +33,24 @@ for (const game of ['arcade','invaders','rhythm','blackout']) {
     assert.equal(pixels[5*240+210],0x738e,'Invalid reading keeps battery outline');
     s.sim_control(4,0,650); advance(200); gauge(4);
     if (game === 'arcade') {
-        for (let selection = 0; selection < 3; ++selection) {
+        for (let selection = 0; selection < 8; ++selection) {
             s.sim_control(2,0,selection-s.arcade_selected());
             button(12); gauge(4);
             button(12); gauge(4);
             s.sim_control(4,0,400); advance(4000); gauge(0);
-            if (selection !== 2) {
+            if (selection < 2) {
                 button(12); gauge(0);
                 button(12); advance(60000);
                 assert.equal(selection ? new Int32Array(s.memory.buffer,s.rh_state(),1)[0] :
                     new Int32Array(s.memory.buffer,s.arcade_inv(),1)[0],3,'Results/game over reached');
                 gauge(0);
+            } else if (selection >= 3) {
+                const kind=selection-3;
+                // Force each end-state through the real core while the low battery is visible.
+                const state=new Uint32Array(s.memory.buffer,s.extras_state(kind),s.extras_size()/4);
+                state[0]=3; advance(80); gauge(0);
+                state[0]=4; advance(80); gauge(0);
+                button(12); button(12); gauge(0);
             }
             s.sim_control(0,8,1); advance(400);
             s.sim_control(0,8,0); advance(40);

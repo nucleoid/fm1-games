@@ -76,3 +76,15 @@ capture(blackout,'blackout-gameplay.png');
 
 const arcade=boot('arcade');
 capture(arcade,'arcade-chooser.png');
+for(const [kind,name] of ['ricochet','echo-chamber','coil','stackfall','afterburn'].entries()) {
+  // A fresh boot makes each capture independent of all previous games.
+  const s=boot('arcade');s.sim_control(2,0,kind+3);button(s,12);advance(s,30);
+  capture(s,name+'-menu.png');button(s,12);advance(s,15);
+  if(kind===0){s.sim_control(2,5,2);s.sim_control(1,0,1);advance(s,10);s.sim_control(1,0,0);advance(s,100);}
+  if(kind===1)advance(s,230);
+  if(kind===2)advance(s,80);
+  if(kind===3){s.sim_control(1,14,1);advance(s,10);s.sim_control(1,14,0);advance(s,80);}
+  if(kind===4)advance(s,400);
+  capture(s,name+'-gameplay.png');
+}
+const more=boot('arcade');more.sim_control(2,0,6);advance(more,60);capture(more,'arcade-more-games.png');
