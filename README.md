@@ -34,6 +34,10 @@ Switching pauses Invaders and Pulsefall. Reopen either game and press **PLAY**
 to resume. Blackout keeps its current circuit, moves and undo history.
 Progress and best scores stay in memory until power-off.
 
+The battery gauge stays visible at the top right on the chooser and every game
+screen, including menus, paused games and results. Its four bars approximate
+charge from the FM-1 battery ADC reading.
+
 Available panel actions light up. In Invaders and Pulsefall, the piano lights
 identify the controls. In Blackout, they show the puzzle itself.
 
@@ -141,6 +145,10 @@ node tests/invaders_simulator_test.cjs
 node tests/rhythm_simulator_test.cjs
 node tests/blackout_simulator_test.cjs
 ```
+
+After building all four web simulators, run `node tests/battery_simulator_test.cjs`
+from the repository root to check battery visibility and live charge changes
+in the combined and standalone firmware.
 
 Set `FM1_WASI_SDK` to reuse an existing WASI SDK directory. After the web build,
 open `build/preview/index.html` for the complete virtual FM-1 panel.

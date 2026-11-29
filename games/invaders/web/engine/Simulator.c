@@ -243,6 +243,8 @@ EXPORT("sim_control") void sim_control(unsigned kind, unsigned index, int value)
         controls.encoders[index] = (int16_t)value;
     else if (kind == 3 && index == 0 && value >= 0 && value <= 1023)
         controls.knob = (uint16_t)value;
+    else if (kind == 4 && index == 0 && value >= 0 && value <= 65535)
+        controls.battery = (uint16_t)value;
     else return;
     fm1_web_control();
 }

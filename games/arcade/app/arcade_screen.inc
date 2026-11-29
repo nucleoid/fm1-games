@@ -33,6 +33,7 @@ static void arcade_draw(void)
     }
     text(12,207,"SELECT CHOOSE   PLAY OPEN",1,TEXT,0x0862);
     text(12,225,"HOLD HOME TO RETURN HERE",1,AMBER,0x0862);
+    battery_draw(0x0862);
 }
 static void arcade_init(void)
 {
@@ -68,6 +69,7 @@ static void arcade_control(void)
     struct fm1_controls raw;
     fm1_controls_read(&raw);
     groove_master_update(raw.knob);
+    if (battery_update(raw.battery)) bo_dirty = 1;
     if (arcade_pending) {
         if (fm1_screen_pending()) { fm1_control_request(); return; }
         arcade_switch(arcade_pending-1,&raw);

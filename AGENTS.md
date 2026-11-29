@@ -12,3 +12,4 @@
 - Pulsefall timing is driven by audio sample count. Keep chart judgement and song scheduling on the same rational sample grid; never substitute display or wall-clock time.
 
 - FM1 Arcade in `games/arcade/` combines all three games with a chooser. Preserve short HOME actions, hold HOME to choose games, and retain game state across switches. Its integrated sources are independent copies and need matching fixes when changing a standalone game.
+- Always show the battery gauge at the top right of every game screen and the chooser. Preserve it on menus, pause and results, and update it on idle screens. Regenerate all README screenshots after display changes.

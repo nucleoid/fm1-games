@@ -16,7 +16,7 @@ static void rh_screen_draw(void)
     const struct rh_game *g = &rh_picture;
     paint_fill(0,0,240,240,BACK);
     text(8,6,"PULSEFALL",1,ACCENT,BACK);
-    number(173,6,g->score,6,1,TEXT,BACK);
+    number(164,6,g->score,6,1,TEXT,BACK);
     text(8,19,g->hard ? "HARD" : "NORMAL",1,DIM,BACK);
     text(105,19,"COMBO",1,DIM,BACK); number(144,19,g->combo,3,1,AMBER,BACK);
     number(195,19,g->song+1,1,1,DIM,BACK); text(201,19,"/4",1,DIM,BACK);
@@ -83,6 +83,7 @@ static void rh_screen_draw(void)
         text(24,181,"BEST",1,DIM,PANEL); number(136,181,g->best,6,1,TEXT,PANEL);
         text(23,198,"PLAY RETRY / SEQ NEXT",1,ACCENT,PANEL);
     }
+    battery_draw(BACK);
 }
 static void rh_screen_init(void)
 {
@@ -94,6 +95,7 @@ static void rh_screen_init(void)
 static void rh_screen_control(void)
 {
     struct fm1_controls c; fm1_controls_read(&c); groove_master_update(c.knob);
+    battery_update(c.battery);
     unsigned pressed = c.buttons & ~rh_previous_buttons;
     unsigned keydown = c.keys & ~rh_previous_keys, lanes = 0;
     rh_previous_buttons = c.buttons; rh_previous_keys = c.keys; rh_held = 0;

@@ -57,6 +57,7 @@ static void inv_draw(void)
         text(23, 124, "NEXT KEYS TO FIRE", 1, TEXT, PANEL);
         text(23, 145, "PRESS PLAY", 1, AMBER, PANEL);
     }
+    battery_draw(BACK);
 }
 static void inv_screen_init(void)
 {
@@ -69,6 +70,7 @@ static void inv_screen_control(void)
 {
     struct fm1_controls c; fm1_controls_read(&c);
     groove_master_update(c.knob);
+    battery_update(c.battery);
     uint32_t pressed = c.buttons & ~inv_buttons;
     inv_start |= !!(pressed & ((1U << PLAY) | (1U << HOME)));
     inv_bomb |= !!(pressed & (1U << REC));

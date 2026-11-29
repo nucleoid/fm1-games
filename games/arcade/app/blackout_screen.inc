@@ -88,8 +88,8 @@ static void blackout_screen_draw(void)
     text(10,9,"CIRCUIT",1,MINT,INK);
     number(58,9,g->level+1,2,1,PAPER,INK);
     text(73,9,"/ 20",1,WIRE,INK);
-    text(179,9,"PAR",1,MINT,INK);
-    number(204,9,circuits[g->level].par,2,1,PAPER,INK);
+    text(142,9,"PAR",1,MINT,INK);
+    number(167,9,circuits[g->level].par,2,1,PAPER,INK);
     paint_fill(10,23,220,1,WIRE);
     text(10,33,g->mode == BO_CLEARED ? "ALL DARK" : "BLACKOUT",3,
          g->mode == BO_CLEARED ? MINT : LAMP,INK);
@@ -123,6 +123,7 @@ static void blackout_screen_draw(void)
             text(10,228,"HOME MENU",1,PAPER,INK);
         }
     }
+    battery_draw(INK);
 }
 static unsigned blackout_buttons(void)
 {
@@ -171,6 +172,7 @@ static void blackout_screen_control(void)
     struct fm1_controls c;
     fm1_controls_read(&c);
     groove_master_update(c.knob);
+    if (battery_update(c.battery)) bo_dirty = 1;
     blackout_input((c.buttons & ~previous_buttons) & blackout_buttons(),c.keys & ~previous_keys);
     previous_buttons = c.buttons;
     previous_keys = c.keys;

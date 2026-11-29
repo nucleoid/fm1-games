@@ -1755,6 +1755,7 @@ static void toggle_step(unsigned step)
     step_follow = 0;
     if (page != TONE_EDIT && groove_pad_count(track)) drum_parts[track] = (uint8_t)drum;
 }
+#include "battery_meter.inc"
 #include "rhythm_screen.inc"
 void groove_screen_init(void)
 {

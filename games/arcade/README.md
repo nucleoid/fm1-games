@@ -9,6 +9,7 @@ Invaders, Pulsefall and Blackout together in one firmware, with a startup game c
 - Blackout keeps its current circuit, moves and undo history.
 - Scores, track selection and progress last until power-off.
 - Panel buttons light when usable. The chooser is silent.
+- A four-bar battery gauge stays at the top right on every screen and updates while idle.
 
 The games keep their existing controls. Invaders uses the far-left and far-right keys to move and the keys immediately beside them to fire. Pulsefall uses the two bottom-row keys at each end. Blackout uses all 27 piano keys. MASTER controls volume.
 
