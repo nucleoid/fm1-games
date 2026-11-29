@@ -1,17 +1,52 @@
 # FM-1 Games
 
-A collection of games for the M-VAVE FM-1's own screen, keys and audio output.
-Each game lives in `games/<name>/` with its source, build/install tools, tests
-and documentation. **[FM1 Arcade](games/arcade/README.md)** installs all three
-games together, with a startup chooser. Turn **SELECT** to choose a game, then press
-**PLAY**. Hold **HOME** to return to the chooser. Games keep their progress
-until power-off, and Invaders/Pulsefall return paused when reopened.
+Games for the M-VAVE FM-1's own screen, backlit keys and audio output.
+**FM1 Arcade** puts Invaders, Pulsefall and Blackout together on the device,
+with a startup game chooser.
 
-| Game | Status | Details |
-| --- | --- | --- |
-| [Invaders](games/invaders/INVADERS.md) | Implemented and installed | Arcade shooter with music, effects and physical key controls. |
-| [Pulsefall](games/rhythm/README.md) | Implemented and installed | Four-lane vertical rhythm game, original soundtrack, Normal/Hard charts and sample-clock scoring. |
-| [Blackout](games/blackout/README.md) | Implemented and installed | Lights Out on all 27 piano keys. Solve 20 circuits by switching every light off. |
+## Install FM1 Arcade
+
+Plug your FM-1 into your computer via USB, turn it on, and ask your coding
+agent to install **FM1 Arcade** from this repository. One installation includes
+all three games and Pulsefall's four tracks.
+
+For example:
+
+> Install FM1 Arcade from https://github.com/nucleoid/fm1-games on my connected FM-1.
+
+After installation, the device boots into the game chooser. Turn **SELECT**
+to choose a game, then press **PLAY** to open it.
+
+The [FM1 Arcade guide](games/arcade/README.md) covers building, testing and
+USB installation with the included Windows tools.
+
+## Choose and switch games
+
+| Control | Action |
+| --- | --- |
+| SELECT in the chooser | Choose a game, wrapping through all three |
+| PLAY in the chooser | Open the selected game |
+| Hold HOME in any game | Return to the chooser after about three quarters of a second |
+| Short HOME press | Perform the current game's HOME action |
+| MASTER | Adjust volume |
+
+Switching pauses Invaders and Pulsefall. Reopen either game and press **PLAY**
+to resume. Blackout keeps its current circuit, moves and undo history.
+Progress and best scores stay in memory until power-off.
+
+Available panel actions light up. In Invaders and Pulsefall, the piano lights
+identify the controls. In Blackout, they show the puzzle itself.
+
+## Included games
+
+| Game | Play |
+| --- | --- |
+| [Invaders](games/invaders/INVADERS.md) | Space Invaders style shooter with waves, shields, bombs, music and effects |
+| [Pulsefall](games/rhythm/README.md) | Four-lane rhythm game with four original tracks, Normal/Hard charts, combos and accuracy scoring |
+| [Blackout](games/blackout/README.md) | Lights Out across all 27 piano keys, with 20 circuits and undo |
+
+The game guides also document their separately buildable versions. The
+combined firmware and its installation tools live in [games/arcade](games/arcade/README.md).
 
 ## Screenshots
 
@@ -26,10 +61,28 @@ Actual game screens captured from the included SDK simulators, enlarged 2×.
 
 [Regenerate these screenshots](docs/screenshots/README.md).
 
+## Invaders
+
+Move with the **far-left key** and **far-right key**. Hold either key
+immediately inward from those movement keys to fire.
+
+| Control | Action |
+| --- | --- |
+| PLAY or short HOME press | Start, pause/resume, or restart after game over |
+| REC during play | Use one bomb per wave |
+| MASTER | Volume |
+
+Survive increasingly fast alien formations with three lives and destructible
+shields. Bombs clear enemy shots and the lowest enemy row. Original looping
+music and effects accompany the action.
+
 ## Pulsefall
 
-The current playable version includes four original tracks, each with a
-four-beat count-in, 32 bars of music, and Normal and Hard charts:
+Use the **two bottom-row white keys at each end** of the keyboard. The left
+pair controls lanes 1?2 and the right pair lanes 3?4, reading left to right.
+Their LEDs stay lit.
+
+Each track has a four-beat count-in, 32 bars of music, and Normal and Hard charts.
 
 | Track | Tempo | Style |
 | --- | --- | --- |
@@ -38,70 +91,86 @@ four-beat count-in, 32 bars of music, and Normal and Hard charts:
 | Glass Runner | 144 BPM | Bright arpeggios |
 | Solar Drive | 160 BPM | Fast arcade energy |
 
-It runs on the FM-1 itself, with synthesized music
-and sound effects, timing judgements, combos, accuracy and a results screen.
-
-Use the **two bottom-row white keys at each end** of the keyboard: the left
-pair controls lanes 1–2 and the right pair lanes 3–4, reading left to right.
-Their LEDs stay lit; the upper-row keys are unused.
-Panel buttons also light when their actions are available: FX/SEQ and OCT
-on the menu, SEQ on results, and PLAY/REC/HOME throughout.
-
 | Control | Action |
 | --- | --- |
-| PLAY | Start, pause/resume, retry from results |
+| PLAY | Start, pause/resume, or retry from results |
 | REC | Restart the current track |
-| HOME | Return to the menu |
-| FX / SEQ on the menu | Previous / next track |
+| Short HOME press | Return to track selection |
+| FX / SEQ on the track menu | Previous / next track |
 | SEQ on results | Start the next track |
-| OCT − / + on the menu | Switch Normal / Hard |
-| K1 on the menu or while paused | Adjust timing offset |
+| OCT ? / + on the track menu | Switch Normal / Hard |
+| K1 on the track menu or while paused | Adjust timing offset |
 | MASTER | Volume |
 
 On results, **PLAY retries** the same track and **SEQ starts the next track**.
 After Solar Drive, next wraps back to Neon Current. Best scores are kept
-separately for each track and difficulty until power-off.
+separately for each track and difficulty.
 
-See the [Pulsefall guide](games/rhythm/README.md) for building, testing,
-installation and the standalone desktop simulator. On desktop, use D F J K
-for the four lanes, Enter to start or pause, and left/right arrows to choose tracks.
+## Blackout
 
-## Installing games
+Turn every piano-key light off. Pressing a key flips itself and its immediate
+neighbors on the same row. An upper key also flips the two lower keys beneath
+it. All 27 keys are playable, including dark keys, and the screen mirrors
+their lights.
 
-To install a game, just plug your FM-1 into your computer via USB, turn it on,
-and ask your coding agent to install the game you'd like from this repository.
+| Control | Action |
+| --- | --- |
+| FX / SEQ on the circuit menu | Previous / next circuit |
+| PLAY | Start the selected circuit, or restart after a move |
+| REC | Undo a move, including the winning move |
+| SEQ after clearing a circuit | Start the next circuit, wrapping after circuit 20 |
+| Short HOME press | Return to circuit selection |
+| MASTER | Volume for move, undo and clear sounds |
 
-For example: **"Install FM1 Arcade from https://github.com/nucleoid/fm1-games
-on my connected FM-1."**
+To solve the first circuit, press **PLAY**, then tap the **far-left lower key**.
+The first two circuits introduce lower- and upper-key moves. Par shows the
+fewest presses needed to solve each circuit. The latest 128 presses can be undone.
 
-## Working on a game
+## Build and develop
 
-Start in the game's directory. All games include matching M-VAVE source
-and binary SDKs. To build Pulsefall:
+Use Windows PowerShell, the matching JieLi 2.5.3 toolchain for firmware,
+and WASI SDK 27 for the simulator. Build the combined firmware from
+`games/arcade`:
 
 ```powershell
-cd games/rhythm
+cd games/arcade
 ./sdk/Build.ps1 -FirmwareOnly -Toolchain 'C:/JL/pi32'
-./tools/Build-PulsefallPreview.ps1
+./tools/Build-Web.ps1 -LocalPreview
+node tests/arcade_simulator_test.cjs
+node tests/invaders_simulator_test.cjs
+node tests/rhythm_simulator_test.cjs
+node tests/blackout_simulator_test.cjs
 ```
 
-The [Invaders guide](games/invaders/INVADERS.md) covers its corresponding build,
-controls and tests. Build outputs, downloaded compilers, device
-logs and local receipts stay out of Git. Building or testing does not flash
-the device; the installer is a separate action.
+Set `FM1_WASI_SDK` to reuse an existing WASI SDK directory. After the web build,
+open `build/preview/index.html` for the complete virtual FM-1 panel.
+The [Arcade guide](games/arcade/README.md) includes the USB installation commands.
 
-New games get their own directory. Extract common platform code when a second
-implementation establishes what needs to be shared. The combined launcher lives in `games/arcade/`.
+Each firmware directory includes its matching M-VAVE source and binary SDK
+kit. Standalone builds live in `games/invaders/`, `games/rhythm/` and
+`games/blackout/`. Arcade has its own integrated copies of the game sources,
+so fixes to a standalone game also need to be carried into `games/arcade/`.
+
+New games get their own directory and need integration into Arcade's chooser,
+controls and audio dispatch to join the combined firmware. Run the affected
+game tests and the Arcade switching tests, and verify the combined flash and
+SRAM limits before installing.
+
+Build outputs, downloaded compilers, device logs and local installation
+receipts stay out of Git. Building and testing produce local artifacts.
+USB installation is a separate step.
 
 ## Upstream and licensing
 
-Invaders is based on [m-vave/fm1_open](https://github.com/m-vave/fm1_open), commit
-`4c7496daac04a95ff10d1afdcc8f9ead2dbabc41`. Original source, SDK manifests,
-copyright notices, licenses and third-party notices are retained inside its
-directory. [License](games/invaders/LICENSE.md) and
-[component terms](games/invaders/THIRD_PARTY.md) apply to the relevant files.
-All games retain matching SDK/source kits so their builds remain independent.
-New collection-owned source and documentation use GPLv3 only with the FM1 SDK
-linking exception in [LICENSE.md](LICENSE.md). Separately licensed components
-retain their own terms; the binary SDK's proprietary source is not supplied.
+The firmware kits are based on [m-vave/fm1_open](https://github.com/m-vave/fm1_open),
+commit `4c7496daac04a95ff10d1afdcc8f9ead2dbabc41`. Original source,
+SDK manifests, copyright notices, licenses and third-party notices are
+retained in each kit.
+
+Collection-owned source and documentation use GPLv3 only with the FM1 SDK
+linking exception in [LICENSE.md](LICENSE.md). The SDK and separately licensed
+components retain their own terms. See the combined kit's
+[license](games/arcade/LICENSE.md) and
+[component terms](games/arcade/THIRD_PARTY.md).
+
 This collection is not an official M-VAVE product.
