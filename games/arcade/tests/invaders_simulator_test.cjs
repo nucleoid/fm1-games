@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: GPL-3.0-only WITH GPL-3.0-linking-exception
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const s = new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync('build/web/simulator.wasm'))).exports;
+s._initialize(); s.sim_boot(3);
+s.sim_control(0,12,1); for(let i=0;i<30;i++)s.sim_render();s.sim_control(0,12,0);
+const flash = () => Buffer.from(new Uint8Array(s.memory.buffer, s.sim_flash(), 536576));
+const before = flash();
+const advance = n => { for (let i = 0; i < n; ++i) s.sim_render(); };
+const pixels = () => Buffer.from(new Uint8Array(s.memory.buffer, s.sim_pixels(), 115200));
+advance(30);
+const title = pixels(); assert(title.some(v => v));
+s.sim_control(0, 12, 1); advance(20); s.sim_control(0, 12, 0); advance(30);
+assert.notDeepEqual(pixels(), title);
+s.sim_control(0, 12, 1); advance(20); s.sim_control(0, 12, 0); advance(30);
+const paused = pixels(); advance(300); assert.deepEqual(pixels(), paused);
+s.sim_control(0, 12, 1); advance(20); s.sim_control(0, 12, 0);
+s.sim_control(1, 1, 1); s.sim_control(1, 26, 1); advance(600); s.sim_release();
+assert.notDeepEqual(pixels(), paused); assert.deepEqual(flash(), before);
+s.sim_control(3, 0, 0); advance(20);
+let ptr = s.sim_render();
+assert(new Float32Array(s.memory.buffer, ptr, 256).every(v=>v===0), 'Master knob mutes game audio');
+s.sim_control(3, 0, 1023); advance(20);
+ptr = s.sim_render();
+assert(new Float32Array(s.memory.buffer, ptr, 256).some(v=>v!==0), 'Master knob restores game audio');
+fs.writeFileSync('build/invaders-screen.rgb565', pixels());
+console.log('PASS: SDK simulator title, start, pause stability, movement/fire, volume/mute, no flash writes');

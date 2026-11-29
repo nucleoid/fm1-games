@@ -2,7 +2,10 @@
 
 A collection of games for the M-VAVE FM-1's own screen, keys and audio output.
 Each game lives in `games/<name>/` with its source, build/install tools, tests
-and documentation. Games currently install as separate firmware images.
+and documentation. **[FM1 Arcade](games/arcade/README.md)** installs all three
+games together, with a startup chooser. Turn **SELECT** to choose a game, then press
+**PLAY**. Hold **HOME** to return to the chooser. Games keep their progress
+until power-off, and Invaders/Pulsefall return paused when reopened.
 
 | Game | Status | Details |
 | --- | --- | --- |
@@ -11,6 +14,8 @@ and documentation. Games currently install as separate firmware images.
 | [Blackout](games/blackout/README.md) | Implemented and installed | Lights Out on all 27 piano keys. Solve 20 circuits by switching every light off. |
 
 ## Screenshots
+
+<img src="docs/screenshots/arcade-chooser.png" alt="FM1 Arcade chooser with Invaders, Pulsefall and Blackout" width="320">
 
 Actual game screens captured from the included SDK simulators, enlarged 2×.
 
@@ -66,8 +71,8 @@ for the four lanes, Enter to start or pause, and left/right arrows to choose tra
 To install a game, just plug your FM-1 into your computer via USB, turn it on,
 and ask your coding agent to install the game you'd like from this repository.
 
-For example: **“Install Pulsefall from https://github.com/nucleoid/fm1-games
-on my connected FM-1.”**
+For example: **"Install FM1 Arcade from https://github.com/nucleoid/fm1-games
+on my connected FM-1."**
 
 ## Working on a game
 
@@ -86,8 +91,7 @@ logs and local receipts stay out of Git. Building or testing does not flash
 the device; the installer is a separate action.
 
 New games get their own directory. Extract common platform code when a second
-implementation establishes what needs to be shared. There is no multi-game
-device launcher yet.
+implementation establishes what needs to be shared. The combined launcher lives in `games/arcade/`.
 
 ## Upstream and licensing
 

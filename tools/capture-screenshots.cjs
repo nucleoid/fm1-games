@@ -73,3 +73,6 @@ for(let level=0;level<11;level++)button(blackout,11);
 button(blackout,12);
 blackout.sim_control(1,0,1);blackout.sim_control(1,0,0);advance(blackout,30);
 capture(blackout,'blackout-gameplay.png');
+
+const arcade=boot('arcade');
+capture(arcade,'arcade-chooser.png');

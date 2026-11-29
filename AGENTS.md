@@ -10,3 +10,5 @@
 - Distinguish simulator tests, device build/hash verification and actual user gameplay.
 - Pulsefall, the vertical-scrolling rhythm game, lives in `games/rhythm/` and also includes its complete matching SDK kit.
 - Pulsefall timing is driven by audio sample count. Keep chart judgement and song scheduling on the same rational sample grid; never substitute display or wall-clock time.
+
+- FM1 Arcade in `games/arcade/` combines all three games with a chooser. Preserve short HOME actions, hold HOME to choose games, and retain game state across switches. Its integrated sources are independent copies and need matching fixes when changing a standalone game.
